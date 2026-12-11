@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت‌نام تدریس خصوصی زبان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root {
+    --md-primary: #6750a4;
+    --md-primary-dark: #4f378b;
+    --md-on-primary: #ffffff;
+    --md-surface: #fef7ff;
+    --md-surface-variant: #e7e0ec;
+    --md-on-surface: #1c1b1f;
+    --md-on-surface-variant: #49454f;
+    --md-outline: #79747e;
+    --md-error: #b3261e;
+    --md-elev1: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15);
+    --md-elev2: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.15);
+    --md-elev3: 0 4px 8px 3px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: clamp(8px, 3vw, 32px);
+  }
+  .card {
+    background: var(--md-surface);
+    width: 100%;
+    max-width: 560px;
+    border-radius: 28px;
+    box-shadow: var(--md-elev2);
+    padding: clamp(20px, 5vw, 40px);
+    padding-bottom: 96px;
+    height: fit-content;
+    margin-bottom: 24px;
+  }
+  .card-header { text-align: center; margin-bottom: 8px; }
+  .card-header .icon-badge {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--md-elev1);
+    margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(1.25rem, 4.5vw, 1.6rem); font-weight: 700; margin: 0 0 6px; }
+  .subtitle { color: var(--md-on-surface-variant); font-size: .9rem; margin: 0; line-height: 1.8; }
+  fieldset {
+    border: none; margin: 0; padding: 0;
+    margin-top: 28px;
+  }
+  legend {
+    font-size: .85rem; font-weight: 700;
+    color: var(--md-primary-dark);
+    padding: 0; margin-bottom: 12px;
+  }
+
+  /* ---- Material filled text field ---- */
+  .md-field { position: relative; margin-top: 22px; }
+  .md-field input {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--md-on-surface);
+    background: var(--md-surface-variant);
+    border: none;
+    border-bottom: 2px solid var(--md-outline);
+    border-radius: 8px 8px 0 0;
+    padding: 22px 16px 8px;
+    outline: none;
+    transition: border-color .2s, background .2s;
+  }
+  .md-field input:hover { background: #ece6f1; filter: brightness(.98); }
+  .md-field input:focus { border-bottom-color: var(--md-primary); background: #ece6f1; }
+  .md-field label {
+    position: absolute;
+    top: 16px; right: 16px;
+    color: var(--md-on-surface-variant);
+    font-size: 1rem;
+    pointer-events: none;
+    transition: all .15s ease;
+  }
+  .md-field input:focus + label,
+  .md-field input:not(:placeholder-shown) + label {
+    top: 6px; font-size: .72rem; color: var(--md-primary);
+  }
+  .error-msg, .group-error {
+    display: none;
+    color: var(--md-error);
+    font-size: .75rem;
+    margin-top: 4px;
+  }
+  fieldset.invalid input { border-bottom-color: var(--md-error); }
+  fieldset.invalid .error-msg, fieldset.invalid .group-error { display: block; }
+  fieldset.invalid .md-field label, fieldset.invalid legend { color: var(--md-error); }
+  .char-hint {
+    position: absolute; left: 12px; top: 6px;
+    font-size: .68rem; color: var(--md-outline);
+  }
+
+  /* ---- Select ---- */
+  .md-select { position: relative; margin-top: 22px; }
+  .md-select select {
+    width: 100%;
+    font: inherit; font-size: 1rem;
+    color: var(--md-on-surface);
+    background: var(--md-surface-variant);
+    border: none;
+    border-bottom: 2px solid var(--md-outline);
+    border-radius: 8px 8px 0 0;
+    padding: 22px 16px 8px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+  .md-select select:focus { border-bottom-color: var(--md-primary); }
+  .md-select .select-label {
+    position: absolute; top: 6px; right: 16px;
+    font-size: .72rem; color: var(--md-primary);
+    pointer-events: none;
+  }
+  .md-select .arrow {
+    position: absolute; left: 14px; top: 22px;
+    pointer-events: none; color: var(--md-on-surface-variant);
+    font-size: 1rem;
+  }
+  .md-select.invalid select { border-bottom-color: var(--md-error); }
+
+  /* ---- Checkbox / Radio chips ---- */
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+  }
+  .choice {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--md-surface-variant);
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    user-select: none;
+    font-size: .9rem;
+    transition: background .15s, border-color .15s;
+  }
+  .choice:hover { filter: brightness(.97); }
+  .choice input { accent-color: var(--md-primary); width: 18px; height: 18px; margin: 0; cursor: pointer; flex-shrink: 0; }
+  .choice.checked { border-color: var(--md-primary); background: #ece6f1; color: var(--md-primary-dark); font-weight: 600; }
+  .radio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 480px) {
+    .choice-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); }
+  }
+
+  /* ---- FAB ---- */
+  .fab {
+    position: fixed;
+    bottom: 24px;
+    left: 24px; /* RTL: visual bottom-start */
+    height: 56px;
+    padding: 0 20px 0 24px;
+    border: none;
+    border-radius: 16px;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: var(--md-elev3);
+    transition: transform .15s, box-shadow .15s, background .15s;
+    z-index: 10;
+  }
+  .fab:hover { filter: brightness(1.08); box-shadow: var(--md-elev3); }
+  .fab:active { transform: scale(.96); }
+  .fab:disabled { opacity: .7; cursor: default; }
+  .fab svg { width: 22px; height: 22px; fill: currentColor; }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .fab.sending .spinner { display: inline-block; }
+  .fab.sending .fab-icon { display: none; }
+
+  /* ---- Snackbar ---- */
+  .snackbar {
+    position: fixed;
+    bottom: 96px; /* above the FAB so it never blocks it */
+    right: 50%;
+    transform: translateX(50%) translateY(150%);
+    background: #322f35;
+    color: #f5eff7;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: .88rem;
+    box-shadow: var(--md-elev3);
+    transition: transform .3s ease;
+    z-index: 20;
+    max-width: calc(100vw - 48px);
+    text-align: center;
+  }
+  .snackbar.show { transform: translateX(50%) translateY(0); }
+  .snackbar.error { background: var(--md-error); }
+</style>
+</head>
+<body>
+
+<form class="card" id="regForm" novalidate>
+  <div class="card-header">
+    <div class="icon-badge">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+        <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v2.73C5 17.79 8.13 20 12 20s7-2.21 7-4.09v-2.73l-7 3.81-7-3.81z"/>
+      </svg>
+    </div>
+    <h1>ثبت‌نام تدریس خصوصی زبان</h1>
+    <p class="subtitle">لطفاً اطلاعات زیر را تکمیل کنید تا کلاس‌های خصوصی برای شما برنامه‌ریزی شود.</p>
+  </div>
+
+  <fieldset id="fsName">
+    <div class="md-field">
+      <input type="text" id="fullName" name="fullName" placeholder=" " maxlength="50" autocomplete="name">
+      <label for="fullName">نام و نام خانوادگی *</label>
+      <span class="char-hint" id="nameCount">۰/۵۰</span>
+    </div>
+    <span class="error-msg">نام و نام خانوادگی اجباری است (حداکثر ۵۰ کاراکتر).</span>
+  </fieldset>
+
+  <fieldset id="fsEmail">
+    <div class="md-field">
+      <input type="email" id="email" name="email" placeholder=" " autocomplete="email" dir="ltr" style="text-align:left">
+      <label for="email">ایمیل *</label>
+    </div>
+    <span class="error-msg">لطفاً یک ایمیل معتبر وارد کنید.</span>
+  </fieldset>
+
+  <fieldset id="fsPhone">
+    <div class="md-field">
+      <input type="tel" id="phone" name="phone" placeholder=" " maxlength="15" autocomplete="tel" dir="ltr" style="text-align:left" inputmode="tel">
+      <label for="phone">شماره تلفن *</label>
+      <span class="char-hint" id="phoneCount">۰/۱۵</span>
+    </div>
+    <span class="error-msg">شماره تلفن اجباری است (حداکثر ۱۵ کاراکتر).</span>
+  </fieldset>
+
+  <fieldset id="fsSessions">
+    <legend>تعداد جلسات در هفته *</legend>
+    <div class="md-select">
+      <select id="weeklySessions" name="weeklySessions">
+        <option value="" selected disabled>انتخاب کنید…</option>
+        <option value="one">یک روز</option>
+        <option value="two">دو روز</option>
+        <option value="three">سه روز</option>
+      </select>
+      <span class="select-label">تعداد جلسات در هفته</span>
+      <span class="arrow">▾</span>
+    </div>
+    <span class="group-error">لطفاً تعداد جلسات هفتگی را انتخاب کنید.</span>
+  </fieldset>
+
+  <fieldset id="fsDays">
+    <legend>روزهای هفته</legend>
+    <div class="choice-grid">
+      <label class="choice"><input type="checkbox" name="weekdays" value="sat"> شنبه</label>
+      <label class="choice"><input type="checkbox" name="weekdays" value="sun"> یکشنبه</label>
+      <label class="choice"><input type="checkbox" name="weekdays" value="mon"> دوشنبه</label>
+      <label class="choice"><input type="checkbox" name="weekdays" value="tue"> سه‌شنبه</label>
+      <label class="choice"><input type="checkbox" name="weekdays" value="wed"> چهارشنبه</label>
+      <label class="choice"><input type="checkbox" name="weekdays" value="thu"> پنجشنبه</label>
+      <label class="choice"><input type="checkbox" name="weekdays" value="fri"> جمعه</label>
+    </div>
+  </fieldset>
+
+  <fieldset id="fsTime">
+    <legend>ساعت جلسه *</legend>
+    <div class="choice-grid">
+      <label class="choice"><input type="radio" name="sessionTime" value="noon"> ظهر (۱۰ تا ۱۴)</label>
+      <label class="choice"><input type="radio" name="sessionTime" value="afternoon"> بعد از ظهر (۱۴ تا ۱۸)</label>
+      <label class="choice"><input type="radio" name="sessionTime" value="evening"> عصر (۱۸ تا ۲۲)</label>
+    </div>
+    <span class="group-error">لطفاً یکی از بازه‌های ساعت را انتخاب کنید.</span>
+  </fieldset>
+
+  <fieldset id="fsMode">
+    <legend>نحوه برگزاری *</legend>
+    <div class="radio-row">
+      <label class="choice"><input type="radio" name="classMode" value="in-person"> حضوری</label>
+      <label class="choice"><input type="radio" name="classMode" value="online"> آنلاین</label>
+    </div>
+    <span class="group-error">لطفاً نحوه برگزاری کلاس را انتخاب کنید.</span>
+  </fieldset>
+</form>
+
+<button type="button" class="fab" id="submitFab" aria-label="ثبت اطلاعات">
+  <svg class="fab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+  <span class="spinner" aria-hidden="true"></span>
+  ثبت اطلاعات
+</button>
+
+<div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  function toFa(n) { return String(n).replace(/\d/g, function (d) { return faDigits[+d]; }); }
+
+  /* Live character counters (Persian digits) */
+  var nameInput = document.getElementById('fullName');
+  var phoneInput = document.getElementById('phone');
+  nameInput.addEventListener('input', function () {
+    document.getElementById('nameCount').textContent = toFa(nameInput.value.length) + '/۵۰';
+  });
+  phoneInput.addEventListener('input', function () {
+    document.getElementById('phoneCount').textContent = toFa(phoneInput.value.length) + '/۱۵';
+  });
+
+  /* Highlight checked chips for radios / checkboxes */
+  document.querySelectorAll('.choice input').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var group = input.closest('.choice-grid, .radio-row');
+      if (input.type === 'radio') {
+        group.querySelectorAll('.choice').forEach(function (c) { c.classList.remove('checked'); });
+        input.closest('.choice').classList.add('checked');
+        input.closest('fieldset').classList.remove('invalid');
+      } else {
+        input.closest('.choice').classList.toggle('checked', input.checked);
+      }
+    });
+  });
+
+  var form = document.getElementById('regForm');
+  var fab = document.getElementById('submitFab');
+  var snackbar = document.getElementById('snackbar');
+  var snackbarTimer = null;
+
+  function showSnackbar(message, isError) {
+    snackbar.textContent = message;
+    snackbar.classList.toggle('error', !!isError);
+    snackbar.classList.add('show');
+    clearTimeout(snackbarTimer);
+    snackbarTimer = setTimeout(function () { snackbar.classList.remove('show'); }, 4000);
+  }
+
+  /* ---- Validation ---- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setError(fieldsetEl, hasError) {
+    fieldsetEl.classList.toggle('invalid', hasError);
+  }
+
+  function validate() {
+    var ok = true;
+    var firstInvalid = null;
+
+    var name = nameInput.value.trim();
+    var nameBad = !name || name.length > 50;
+    setError(document.getElementById('fsName'), nameBad);
+    if (nameBad) { ok = false; firstInvalid = firstInvalid || nameInput; }
+
+    var email = document.getElementById('email').value.trim();
+    var emailBad = !EMAIL_RE.test(email);
+    setError(document.getElementById('fsEmail'), emailBad);
+    if (emailBad) { ok = false; firstInvalid = firstInvalid || document.getElementById('email'); }
+
+    var phone = phoneInput.value.trim();
+    var phoneBad = !phone || phone.length > 15;
+    setError(document.getElementById('fsPhone'), phoneBad);
+    if (phoneBad) { ok = false; firstInvalid = firstInvalid || phoneInput; }
+
+    var sessions = document.getElementById('weeklySessions');
+    var sessBad = !sessions.value;
+    setError(document.getElementById('fsSessions'), sessBad);
+    if (sessBad) { ok = false; firstInvalid = firstInvalid || sessions; }
+
+    var timeBad = !form.querySelector('input[name="sessionTime"]:checked');
+    setError(document.getElementById('fsTime'), timeBad);
+    if (timeBad) {
+      ok = false;
+      firstInvalid = firstInvalid || document.querySelector('#fsTime .choice');
+    }
+
+    var modeBad = !form.querySelector('input[name="classMode"]:checked');
+    setError(document.getElementById('fsMode'), modeBad);
+    if (modeBad) {
+      ok = false;
+      firstInvalid = firstInvalid || document.querySelector('#fsMode .choice');
+    }
+
+    if (firstInvalid) { firstInvalid.focus(); firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    return ok;
+  }
+
+  /* Clear field error as soon as the user fixes it */
+  ['fullName', 'email', 'phone'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      this.closest('fieldset').classList.remove('invalid');
+    });
+  });
+  document.getElementById('weeklySessions').addEventListener('change', function () {
+    document.getElementById('fsSessions').classList.remove('invalid');
+  });
+
+  /* ---- Build payload ---- */
+  function buildPayload() {
+    return {
+      fullName: nameInput.value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: phoneInput.value.trim(),
+      weeklySessions: document.getElementById('weeklySessions').value,
+      weekdays: Array.prototype.map.call(
+        form.querySelectorAll('input[name="weekdays"]:checked'),
+        function (c) { return c.value; }
+      ),
+      sessionTime: (form.querySelector('input[name="sessionTime"]:checked') || {}).value || null,
+      classMode: (form.querySelector('input[name="classMode"]:checked') || {}).value || null,
+      submittedAt: new Date().toISOString()
+    };
+  }
+
+  /* ---- Submit via fetch ---- */
+  // On a static site there is no backend; point this URL to your API
+  // endpoint (or a service such as Formspree / Google Apps Script).
+  // It can also be overridden at runtime: window.FORM_ENDPOINT = '/api/...';
+
+  function submitForm() {
+    if (!validate()) {
+      showSnackbar('لطفاً موارد مشخص‌شده را اصلاح کنید.', true);
+      return;
+    }
+
+    var payload = buildPayload();
+    var queryArr = [];
+    for (var key in payload) {
+		    var params = `${key}=${payload[key]}`
+		    queryArr.push(params)
+    }
+    var query = queryArr.join('&')
+    console.info({query});
+    fab.disabled = true;
+    fab.classList.add('sending');
+
+    fetch(`http://localhost:5678/webhook-test/on_form?${query}`, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-AUTH': 'USER' }
+    })
+      .then(function (res) {
+        if (!res.ok) { throw new Error('HTTP ' + res.status); }
+        return res.json().catch(function () { return {}; });
+      })
+      .then(function () {
+        showSnackbar('اطلاعات شما با موفقیت ثبت شد. ✓');
+        form.reset();
+        document.querySelectorAll('fieldset.invalid').forEach(function (f) { f.classList.remove('invalid'); });
+        document.querySelectorAll('.choice.checked').forEach(function (c) { c.classList.remove('checked'); });
+        document.getElementById('nameCount').textContent = '۰/۵۰';
+        document.getElementById('phoneCount').textContent = '۰/۱۵';
+      })
+      .catch(function () {
+        showSnackbar('خطا در ارسال اطلاعات. لطفاً دوباره تلاش کنید.', true);
+      })
+      .finally(function () {
+        fab.disabled = false;
+        fab.classList.remove('sending');
+      });
+  }
+
+  fab.addEventListener('click', submitForm);
+  form.addEventListener('submit', function (e) { e.preventDefault(); submitForm(); });
+})();
+</script>
+</body>
+</html>
